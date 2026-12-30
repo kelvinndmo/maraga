@@ -2,6 +2,7 @@ import { CountiesMap } from '../sections/home/CountiesMap'
 import { FeaturedStatement } from '../sections/home/FeaturedStatement'
 import { Hero } from '../sections/home/Hero'
 import { ImageExpand } from '../sections/home/ImageExpand'
+import { IssuesTeaser } from '../sections/home/IssuesTeaser'
 import { JoinSection } from '../sections/home/JoinSection'
 import { LatestPress } from '../sections/home/LatestPress'
 import { Legacy } from '../sections/home/Legacy'
@@ -20,6 +21,7 @@ export function Home() {
       <ImageExpand />
       <Legacy />
       <FeaturedStatement />
+      <IssuesTeaser />
       <PillarsTemple />
       <Videos />
       <QuoteBand />

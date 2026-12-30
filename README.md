@@ -16,11 +16,15 @@ npm run build    # type-check + production build to dist/
 src/
   App.tsx              Router, layered page transitions, footer reveal, smooth scroll
   data/                All site copy: pillars, timeline, stats, videos, press statements
-  lib/                 Easings/variants, intro context, Lenis helpers, spotlight handler
+    issues.ts          The ten national problems and their fixes
+    counties/          A profile and plan for each of the 47 counties (part1–3), joined to the map in index.ts
+    kenya.ts           Map projection, border, county positions
+  lib/                 Easings/variants, intro context, Lenis helpers, spotlight handler, site search, hash scroll
   components/          Intro (first-visit loader), Cursor, Navbar, Footer, Button, RollText,
-                       SplitText, Reveal, Counter, Marquee, ScrollQuote, VolunteerForm, PressCard…
+                       SplitText, Reveal, Counter, Marquee, ScrollQuote, VolunteerForm, PressCard,
+                       KenyaMap, CommandPalette, MiniTemple, DraftNote…
   sections/home/       Home page sections
-  pages/               Home, About, Pillars, Press, Join, NotFound
+  pages/               Home, About, Issues, Pillars, Counties, County, Press, Join, NotFound
 ```
 
 ## Motion
@@ -34,7 +38,16 @@ src/
   framed photo that expands to full-bleed; pinned "temple" where the five pillars rise from the Constitution and the
   Harambee roof lowers onto them (tap a pillar to inspect it); shared-layout video player; scroll-lit quote;
   interactive map of the 47 counties whose "Volunteer here" button pre-fills the form's county.
-- **Pillars page:** a small temple in the sidebar whose columns fill as you read each pillar.
+- **Issues page (`/issues`):** ten pinned cards. Each opens on the problem, with the campaign's own figure and quote;
+  scrolling grows a green circle out of the "Fix it" button until the fix and its three commitments cover the card.
+  The home page previews it as a list where each problem is struck through and rolls over to its fix.
+- **Counties (`/counties`):** search and region filters, with the map dimming counties that don't match.
+- **County pages (`/counties/:slug`):** the map zooms in on the county; what powers it; its challenges set against
+  the plan, each point tagged with its pillar; a small temple lighting the pillars it draws on; the national issues
+  it tackles; neighbouring counties and previous/next by county code.
+- **Search:** ⌘K / Ctrl K, `/` or the navbar button opens a palette over pages, counties, issues, pillars and statements.
+- **Pillars page:** a small temple in the sidebar whose columns fill as you read each pillar; each pillar links to
+  the issues it fixes and shows how many county plans use it.
 - **About:** pinned horizontal timeline driven by vertical scroll.
 - **Everywhere:** layered page transitions that show the destination name; footer revealed from beneath the page;
   cursor follower with contextual labels (`data-cursor="Play"`); rolling button labels; pointer spotlight on cards.
@@ -57,4 +70,22 @@ src/
   be checked against the IEBC's current numbers.
 - **Full-bleed photo:** the podium shot is 2048px wide. That's fine for most screens, but use a larger original
   if one exists for very wide displays.
-- **SPA hosting:** configure the host to serve `index.html` for unknown paths so deep links like `/pillars` work.
+- **Draft copy:** while running `npm run dev`, dashed "Draft (dev only)" notes mark copy the campaign must sign off.
+  They don't render in production builds. In short:
+  - The **issue problems, quotes and figures** come from the campaign's statements; the **fixes and commitments**
+    are new wording.
+  - All 47 **county profiles** are new, written from general public knowledge with no statistics, named people,
+    parties or communities. Every one needs local review. Specific claims worth checking first:
+    - *Headquarters:* Taita/Taveta is listed as Mwatate (Wundanyi is often given); Tharaka-Nithi as Kathwana (Chuka is
+      often treated as the real one); Laikipia as Rumuruti.
+    - *Coast and east:* Kwale's mineral sands mining may have wound down around 2024; Wajir's gums and resins; Embu's
+      Tana dams sit on its borders; Kitui's limestone and beekeeping; Lamu fishers' compensation for the port; the
+      Embu plan's reference to muguka bans.
+    - *Rift Valley:* Turkwel Gorge placed in West Pokot; the Turkana plan item on working with Ethiopia over Lake
+      Turkana's waters is diplomatically sensitive; Bomet's Nyangores River; Laikipia's Ewaso Ng'iro and Nanyuki
+      horticulture; Kericho's tea-plucking machines (politically charged); banditry closing schools in the Kerio
+      Valley and rising lakes flooding schools in Baringo; "mathenge" as the name for Prosopis.
+    - *West, Nyanza, Central, Nairobi:* Bungoma's Nabuyole Falls, the Webuye paper mill and "fake fertiliser";
+      Nyamira's Manga Ridge; tea in Vihiga; Murang'a's water supply to Nairobi; Yala Swamp in Siaya (sensitive);
+      gold in Kakamega and Migori (kept general); Homa Bay deliberately doesn't mention HIV.
+- **SPA hosting:** configure the host to serve `index.html` for unknown paths so deep links like `/pillars` and `/counties/kisumu` work.

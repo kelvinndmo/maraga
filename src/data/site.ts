@@ -21,7 +21,9 @@ export const links = {
 export const nav = [
   { label: 'Home', to: '/' },
   { label: 'About', to: '/about' },
+  { label: 'Issues', to: '/issues' },
   { label: 'Pillars', to: '/pillars' },
+  { label: 'Counties', to: '/counties' },
   { label: 'Press', to: '/press' },
 ]
 

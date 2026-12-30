@@ -1,6 +1,7 @@
 import { AnimatePresence, motion, MotionConfig } from 'motion/react'
 import { useEffect, type ReactNode } from 'react'
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom'
+import { CommandPalette } from './components/CommandPalette'
 import { Cursor } from './components/Cursor'
 import { Footer } from './components/Footer'
 import { IntroProvider } from './components/Intro'
@@ -8,8 +9,12 @@ import { Navbar } from './components/Navbar'
 import { ScrollProgress } from './components/ScrollProgress'
 import { easeInOutQuart, easeOutExpo, riseVariable } from './lib/motion'
 import { initSmoothScroll, scrollToTop } from './lib/scroll'
+import { countyBySlug } from './data/counties'
 import { About } from './pages/About'
+import { Counties } from './pages/Counties'
+import { County } from './pages/County'
 import { Home } from './pages/Home'
+import { Issues } from './pages/Issues'
 import { Join } from './pages/Join'
 import { NotFound } from './pages/NotFound'
 import { Pillars } from './pages/Pillars'
@@ -18,9 +23,17 @@ import { Press } from './pages/Press'
 const pageNames: Record<string, string> = {
   '/': 'Home',
   '/about': 'About',
+  '/issues': 'Issues',
   '/pillars': 'Pillars',
+  '/counties': 'Counties',
   '/press': 'Press',
   '/join': 'Join us',
+}
+
+/** The name shown on the page-transition curtain. */
+function pageName(pathname: string) {
+  const county = pathname.startsWith('/counties/') ? countyBySlug(pathname.split('/')[2]) : undefined
+  return county?.display ?? pageNames[pathname] ?? 'Not found'
 }
 
 export default function App() {
@@ -33,6 +46,7 @@ export default function App() {
           <ScrollProgress />
           <Navbar />
           <AnimatedRoutes />
+          <CommandPalette />
           <Cursor />
         </IntroProvider>
       </BrowserRouter>
@@ -48,11 +62,14 @@ function AnimatedRoutes() {
 
   return (
     <AnimatePresence mode="wait" onExitComplete={scrollToTop}>
-      <Page key={location.pathname} curtain={curtain} name={pageNames[location.pathname] ?? 'Not found'}>
+      <Page key={location.pathname} curtain={curtain} name={pageName(location.pathname)}>
         <Routes location={location}>
           <Route path="/" element={<Home />} />
           <Route path="/about" element={<About />} />
+          <Route path="/issues" element={<Issues />} />
           <Route path="/pillars" element={<Pillars />} />
+          <Route path="/counties" element={<Counties />} />
+          <Route path="/counties/:slug" element={<County />} />
           <Route path="/press" element={<Press />} />
           <Route path="/join" element={<Join />} />
           <Route path="*" element={<NotFound />} />

@@ -2,11 +2,16 @@ import { AnimatePresence, motion, useMotionValueEvent, useScroll } from 'motion/
 import { useEffect, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { links, nav } from '../data/site'
+import { Search } from 'lucide-react'
 import { useIntroDone } from '../lib/intro'
+import { openSearch, shortcutLabel } from '../lib/search'
 import { lockScroll } from '../lib/scroll'
 import { easeInOutQuart, easeOutExpo } from '../lib/motion'
 import { Logo } from './Logo'
 import { RollText } from './RollText'
+
+// The logo already links home, so the desktop bar skips "Home" to save room.
+const desktopNav = nav.filter((item) => item.to !== '/')
 
 export function Navbar() {
   const { scrollY } = useScroll()
@@ -56,7 +61,7 @@ export function Navbar() {
           </Link>
 
           <ul className="hidden items-center gap-1 lg:flex" onMouseLeave={() => setHovered(null)}>
-            {nav.map((item) => (
+            {desktopNav.map((item) => (
               <li key={item.to}>
                 <NavLink
                   to={item.to}
@@ -94,6 +99,15 @@ export function Navbar() {
           </ul>
 
           <div className="hidden items-center gap-2 lg:flex">
+            <button
+              type="button"
+              onClick={openSearch}
+              aria-label={`Search (${shortcutLabel})`}
+              className="flex h-10 items-center gap-2 rounded-full border border-white/15 px-3 text-sm text-white/70 transition-colors hover:border-white/40 hover:text-white"
+            >
+              <Search className="size-4" />
+              <kbd className="hidden text-xs font-semibold text-white/45 xl:inline">{shortcutLabel}</kbd>
+            </button>
             <Link
               to="/join"
               className="group inline-block rounded-full bg-brand px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-brand-bright"
@@ -110,26 +124,36 @@ export function Navbar() {
             </a>
           </div>
 
-          <button
-            type="button"
-            onClick={() => setOpen((o) => !o)}
-            className="relative z-10 flex size-11 items-center justify-center rounded-full bg-white/10 lg:hidden"
-            aria-label={open ? 'Close menu' : 'Open menu'}
-            aria-expanded={open}
-          >
-            <span className="relative block h-3 w-5">
-              <motion.span
-                className="absolute left-0 h-0.5 w-5 rounded bg-white"
-                animate={open ? { top: 5, rotate: 45 } : { top: 0, rotate: 0 }}
-                transition={{ duration: 0.4, ease: easeOutExpo }}
-              />
-              <motion.span
-                className="absolute left-0 h-0.5 w-5 rounded bg-white"
-                animate={open ? { top: 5, rotate: -45 } : { top: 10, rotate: 0 }}
-                transition={{ duration: 0.4, ease: easeOutExpo }}
-              />
-            </span>
-          </button>
+          <div className="relative z-10 flex items-center gap-2 lg:hidden">
+            <button
+              type="button"
+              onClick={openSearch}
+              aria-label="Search"
+              className="flex size-11 items-center justify-center rounded-full bg-white/10 text-white"
+            >
+              <Search className="size-[1.1rem]" />
+            </button>
+            <button
+              type="button"
+              onClick={() => setOpen((o) => !o)}
+              className="flex size-11 items-center justify-center rounded-full bg-white/10"
+              aria-label={open ? 'Close menu' : 'Open menu'}
+              aria-expanded={open}
+            >
+              <span className="relative block h-3 w-5">
+                <motion.span
+                  className="absolute left-0 h-0.5 w-5 rounded bg-white"
+                  animate={open ? { top: 5, rotate: 45 } : { top: 0, rotate: 0 }}
+                  transition={{ duration: 0.4, ease: easeOutExpo }}
+                />
+                <motion.span
+                  className="absolute left-0 h-0.5 w-5 rounded bg-white"
+                  animate={open ? { top: 5, rotate: -45 } : { top: 10, rotate: 0 }}
+                  transition={{ duration: 0.4, ease: easeOutExpo }}
+                />
+              </span>
+            </button>
+          </div>
         </nav>
       </motion.header>
 

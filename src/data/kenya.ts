@@ -99,6 +99,11 @@ export const countyPoints: CountyPoint[] = countyCoords.map(([name, ll], i) => {
 
 export const NAIROBI = countyPoints.length - 1
 
+/** Official county code as three digits, e.g. 047. */
+export const pad3 = (n: number) => String(n).padStart(3, '0')
+/** Display name: 'Taita/Taveta' → 'Taita–Taveta', 'Nairobi City' → 'Nairobi'. */
+export const shortName = (name: string) => name.replace(' City', '').replace('/', '–')
+
 /** Links each county to its nearest neighbours: a decorative mesh, not real borders. */
 export const countyLinks: [number, number][] = (() => {
   const seen = new Set<string>()

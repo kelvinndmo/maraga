@@ -1,13 +1,19 @@
 import { motion, useInView, useScroll, useSpring, type MotionValue } from 'motion/react'
+import { ArrowUpRight, MapPin } from 'lucide-react'
 import { createRef, useEffect, useState, type RefObject } from 'react'
+import { Link } from 'react-router-dom'
 import { CTASection } from '../components/CTASection'
 import { PageHeader } from '../components/PageHeader'
+import { allCounties } from '../data/counties'
+import { issues } from '../data/issues'
 import { pillars, type Pillar } from '../data/site'
+import { useHashScroll } from '../lib/hash'
 import { easeOutExpo, inView } from '../lib/motion'
 import { scrollToElement } from '../lib/scroll'
 import { trackSpotlight } from '../lib/spotlight'
 
 export function Pillars() {
+  useHashScroll()
   const [active, setActive] = useState(pillars[0].id)
   const [blocks] = useState(() => pillars.map(() => createRef<HTMLElement>()))
 
@@ -128,6 +134,8 @@ function PillarBlock({ pillar, blockRef: ref, onActive }: PillarBlockProps) {
   }, [isActive, onActive, pillar.id])
 
   const Icon = pillar.icon
+  const tackles = issues.filter((i) => i.pillar === pillar.id)
+  const countyCount = allCounties.filter((c) => c.plan.some((p) => p.pillar === pillar.id)).length
   return (
     <motion.article
       ref={ref}
@@ -172,6 +180,28 @@ function PillarBlock({ pillar, blockRef: ref, onActive }: PillarBlockProps) {
           </motion.li>
         ))}
       </motion.ol>
+
+      {/* Where this pillar shows up elsewhere: the issues it fixes and the county plans that use it */}
+      <div className="relative mt-8 flex flex-wrap items-center gap-2 border-t border-ink/10 pt-6">
+        <span className="mr-1 text-xs font-semibold tracking-[0.14em] text-muted uppercase">Fixes</span>
+        {tackles.map((issue) => (
+          <Link
+            key={issue.id}
+            to={`/issues#${issue.id}`}
+            className="group/chip inline-flex items-center gap-1 rounded-full border border-ink/10 px-3 py-1.5 text-sm font-medium text-ink/75 transition-colors hover:border-brand hover:text-brand"
+          >
+            {issue.category}
+            <ArrowUpRight className="size-3.5 opacity-50 transition-opacity group-hover/chip:opacity-100" />
+          </Link>
+        ))}
+        <Link
+          to="/counties"
+          className="inline-flex items-center gap-1.5 rounded-full bg-forest-950 px-3 py-1.5 text-sm font-medium text-leaf transition-colors hover:bg-forest-800 sm:ml-auto"
+        >
+          <MapPin className="size-3.5" />
+          In {countyCount} county plans
+        </Link>
+      </div>
     </motion.article>
   )
 }

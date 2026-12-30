@@ -21,6 +21,8 @@ type ButtonProps = {
   type?: 'button' | 'submit'
   onClick?: () => void
   className?: string
+  /** Classes for the magnetic wrapper around router links (e.g. flex-1 to fill a row). */
+  wrapperClassName?: string
   icon?: ReactNode
   disabled?: boolean
 }
@@ -37,6 +39,7 @@ export function Button({
   type = 'button',
   onClick,
   className = '',
+  wrapperClassName = '',
   icon,
   disabled,
 }: ButtonProps) {
@@ -85,7 +88,7 @@ export function Button({
 
   if (to) {
     return (
-      <motion.div {...motionProps} className="inline-flex">
+      <motion.div {...motionProps} className={`inline-flex ${wrapperClassName}`}>
         <Link to={to} className={cls}>
           {content}
         </Link>
