@@ -11,7 +11,6 @@ export default defineConfig({
         // Keep framework code in its own long-cached chunk.
         codeSplitting: {
           groups: [
-            { name: 'motion', test: /node_modules[\\/](motion|framer-motion|motion-dom|motion-utils)/ },
             { name: 'vendor', test: /node_modules/ },
           ],
         },

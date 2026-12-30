@@ -1,8 +1,6 @@
-import { AnimatePresence, motion } from 'motion/react'
 import { ArrowUpRight, CornerDownLeft, FileText, Landmark, MapPin, Search, Sparkles, type LucideIcon } from 'lucide-react'
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { easeOutExpo } from '../lib/motion'
 import { lockScroll } from '../lib/scroll'
 import { kinds, onOpenSearch, search, type SearchItem, type SearchKind } from '../lib/search'
 
@@ -45,7 +43,7 @@ export function CommandPalette() {
     return () => lockScroll(false)
   }, [open])
 
-  return <AnimatePresence>{open && <Palette onClose={() => setOpen(false)} />}</AnimatePresence>
+  return open ? <Palette onClose={() => setOpen(false)} /> : null
 }
 
 function Palette({ onClose }: { onClose: () => void }) {
@@ -86,23 +84,13 @@ function Palette({ onClose }: { onClose: () => void }) {
   // Results arrive grouped by kind, so each item's position in the list is its keyboard index.
   const position = new Map(results.map((r, i) => [r.key, i]))
   return (
-    <motion.div
-      className="fixed inset-0 z-[90] flex items-start justify-center px-3 pt-[10vh] sm:pt-[14vh]"
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      transition={{ duration: 0.25 }}
-    >
-      <button type="button" aria-label="Close search" onClick={onClose} className="absolute inset-0 cursor-default bg-ink/60 backdrop-blur-sm" />
-      <motion.div
+    <div className="fixed inset-0 z-[90] flex items-start justify-center px-3 pt-[10vh] sm:pt-[14vh]">
+      <button type="button" aria-label="Close search" onClick={onClose} className="absolute inset-0 cursor-default bg-ink/60" />
+      <div
         role="dialog"
         aria-modal="true"
         aria-label="Search the site"
-        initial={{ opacity: 0, y: -24, scale: 0.97, filter: 'blur(8px)' }}
-        animate={{ opacity: 1, y: 0, scale: 1, filter: 'blur(0px)' }}
-        exit={{ opacity: 0, y: -12, scale: 0.98, filter: 'blur(6px)' }}
-        transition={{ duration: 0.4, ease: easeOutExpo }}
-        className="relative w-full max-w-2xl overflow-hidden rounded-[1.75rem] border border-white/10 bg-forest-950/95 text-white shadow-[0_50px_120px_-30px_rgba(0,0,0,0.8)] backdrop-blur-xl"
+        className="relative w-full max-w-2xl overflow-hidden rounded-lg bg-forest-950 text-white shadow-2xl"
       >
         <div className="flex items-center gap-3 border-b border-white/10 px-5">
           <Search className="size-5 shrink-0 text-leaf" />
@@ -115,7 +103,7 @@ function Palette({ onClose }: { onClose: () => void }) {
             }}
             onKeyDown={onKeyDown}
             placeholder="Search counties, issues, pillars, statements…"
-            className="h-16 w-full bg-transparent text-lg text-white outline-none placeholder:text-white/35"
+            className="h-16 w-full bg-transparent text-lg text-white outline-none placeholder:text-white/55"
             role="combobox"
             aria-expanded="true"
             aria-controls="search-results"
@@ -124,7 +112,7 @@ function Palette({ onClose }: { onClose: () => void }) {
           <kbd className="hidden rounded-md border border-white/15 px-1.5 py-0.5 text-[0.65rem] font-semibold text-white/50 sm:block">ESC</kbd>
         </div>
 
-        <div ref={listRef} id="search-results" role="listbox" data-lenis-prevent className="max-h-[min(60vh,32rem)] overflow-y-auto p-2">
+        <div ref={listRef} id="search-results" role="listbox" className="max-h-[min(60vh,32rem)] overflow-y-auto p-2">
           {results.length === 0 && (
             <p className="px-4 py-10 text-center text-white/50">
               Nothing matches “{query}”. Try a county, a town or an issue like “debt”.
@@ -136,7 +124,7 @@ function Palette({ onClose }: { onClose: () => void }) {
             const Icon = icons[kind]
             return (
               <div key={kind} className="py-1">
-                <p className="px-3 pt-2 pb-1.5 text-[0.65rem] font-semibold tracking-[0.18em] text-white/35 uppercase">
+                <p className="px-3 pt-2 pb-1.5 text-[0.65rem] font-semibold tracking-[0.18em] text-white/55 uppercase">
                   {!query && kind === 'Issues' ? 'Popular fixes' : kind}
                 </p>
                 {group.map((item) => {
@@ -152,26 +140,19 @@ function Palette({ onClose }: { onClose: () => void }) {
                       data-index={i}
                       onMouseMove={() => setActive(i)}
                       onClick={() => choose(item)}
-                      className="relative flex w-full items-center gap-3 rounded-2xl px-3 py-2.5 text-left"
+                      className={`relative flex w-full items-center gap-3 rounded-md px-3 py-2.5 text-left ${on ? 'bg-white/10' : ''}`}
                     >
-                      {on && (
-                        <motion.span
-                          layoutId="search-active"
-                          className="absolute inset-0 rounded-2xl bg-white/[0.08]"
-                          transition={{ type: 'spring', stiffness: 500, damping: 40 }}
-                        />
-                      )}
                       <span
-                        className={`relative flex size-9 shrink-0 items-center justify-center rounded-xl transition-colors ${on ? 'bg-leaf text-forest-950' : 'bg-white/5 text-leaf'}`}
+                        className={`relative flex size-9 shrink-0 items-center justify-center rounded-md ${on ? 'bg-leaf text-forest-950' : 'bg-white/5 text-leaf'}`}
                       >
                         <Icon className="size-4" />
                       </span>
                       <span className="relative min-w-0 flex-1">
                         <span className="block truncate font-medium">{item.title}</span>
-                        <span className="block truncate text-sm text-white/45">{item.subtitle}</span>
+                        <span className="block truncate text-sm text-white/65">{item.subtitle}</span>
                       </span>
                       {on && (
-                        <span className="relative flex items-center gap-1 text-xs text-white/40">
+                        <span className="relative flex items-center gap-1 text-xs text-white/60">
                           {item.href ? <ArrowUpRight className="size-3.5" /> : <CornerDownLeft className="size-3.5" />}
                         </span>
                       )}
@@ -183,7 +164,7 @@ function Palette({ onClose }: { onClose: () => void }) {
           })}
         </div>
 
-        <div className="hidden items-center gap-4 border-t border-white/10 px-5 py-3 text-xs text-white/40 sm:flex">
+        <div className="hidden items-center gap-4 border-t border-white/10 px-5 py-3 text-xs text-white/60 sm:flex">
           <span>
             <kbd className="font-semibold text-white/60">↑ ↓</kbd> to move
           </span>
@@ -194,7 +175,7 @@ function Palette({ onClose }: { onClose: () => void }) {
             <kbd className="font-semibold text-white/60">esc</kbd> to close
           </span>
         </div>
-      </motion.div>
-    </motion.div>
+      </div>
+    </div>
   )
 }

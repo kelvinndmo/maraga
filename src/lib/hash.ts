@@ -4,9 +4,9 @@ import { scrollToElement } from './scroll'
 
 /**
  * Scrolls to the element named in the URL hash (e.g. /issues#debt) once the page
- * transition has finished revealing the page.
+ * has rendered.
  */
-export function useHashScroll({ offset = -90, delay = 1000 } = {}) {
+export function useHashScroll({ offset = -80, delay = 60 } = {}) {
   const { hash } = useLocation()
   useEffect(() => {
     if (!hash) return

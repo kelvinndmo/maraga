@@ -62,7 +62,7 @@ export const pillars: Pillar[] = [
     title: 'Education, Youth, Innovation & Technology',
     short: 'Education & Youth',
     summary:
-      'Equip young Kenyans for leadership, invention and ownership of the nation’s destiny — beyond survival and dependency.',
+      'Equip young Kenyans for leadership, invention and ownership of the nation’s destiny, beyond survival and dependency.',
     icon: GraduationCap,
     points: [
       'Basic, secondary and tertiary education',
@@ -92,12 +92,12 @@ export const pillars: Pillar[] = [
     title: 'Healthcare, Equity and Social Justice',
     short: 'Healthcare & Equity',
     summary:
-      'A health system that saves lives instead of adding layers of inefficiency — and dignity for every Kenyan.',
+      'A health system that saves lives instead of adding layers of inefficiency, and dignity for every Kenyan.',
     icon: HeartPulse,
     points: [
       'Health policy and healthcare',
       'Housing',
-      'Social welfare — pensions and old age',
+      'Social welfare: pensions and old age',
       'Gender, marginalized, minority and vulnerable groups',
       'Diaspora affairs and welfare',
     ],
@@ -138,7 +138,7 @@ export const pillars: Pillar[] = [
 export const videos = [
   { id: 'gGLYRu70m6A', title: 'Karibu Nyumbani CJ Maraga' },
   { id: '68dRwse8g4M', title: 'Register as a Member of UGM Party today' },
-  { id: 'Ipfy_w3OSQo', title: 'Register as a Member of UGM Party — join the movement' },
+  { id: 'Ipfy_w3OSQo', title: 'Register as a Member of UGM Party: join the movement' },
 ]
 
 export const timeline = [
@@ -156,7 +156,7 @@ export const timeline = [
   {
     year: '2017',
     title: 'Annuls a presidential election',
-    body: 'Leads the Supreme Court in nullifying the presidential election — the first such ruling in Africa.',
+    body: 'Leads the Supreme Court in nullifying the presidential election, the first such ruling in Africa.',
   },
   {
     year: 'Reform',
@@ -170,7 +170,7 @@ export const timeline = [
   },
   {
     year: '2021',
-    title: 'Retires — and keeps serving',
+    title: 'Retires, and keeps serving',
     body: 'Retires in January 2021 and remains active in civic life, mentoring youth and speaking on democracy and governance.',
   },
   {

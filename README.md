@@ -1,8 +1,9 @@
-# Maraga 2027 — site redesign
+# Maraga 2027 site
 
-A React rebuild of [davidmaraga.com](https://www.davidmaraga.com) with a modern editorial look and motion design.
+A React rebuild of [davidmaraga.com](https://www.davidmaraga.com): plain, fast and built around what a voter comes
+for (who he is, what he will do, what it means for their county, how to help).
 
-**Stack:** Vite · React 19 · TypeScript · Tailwind CSS v4 · Motion (Framer Motion) · React Router · Lenis
+**Stack:** Vite · React 19 · TypeScript · Tailwind CSS v4 · React Router
 
 ```bash
 npm install
@@ -14,44 +15,38 @@ npm run build    # type-check + production build to dist/
 
 ```
 src/
-  App.tsx              Router, layered page transitions, footer reveal, smooth scroll
-  data/                All site copy: pillars, timeline, stats, videos, press statements
+  App.tsx              Router, navbar, footer
+  data/                All site copy: pillars, timeline, videos, press statements
     issues.ts          The ten national problems and their fixes
     counties/          A profile and plan for each of the 47 counties (part1–3), joined to the map in index.ts
     kenya.ts           Map projection, border, county positions
-  lib/                 Easings/variants, intro context, Lenis helpers, spotlight handler, site search, hash scroll
-  components/          Intro (first-visit loader), Cursor, Navbar, Footer, Button, RollText,
-                       SplitText, Reveal, Counter, Marquee, ScrollQuote, VolunteerForm, PressCard,
-                       KenyaMap, CommandPalette, MiniTemple, DraftNote…
+  lib/                 Scroll helpers, site search, hash scroll
+  components/          Navbar, Footer, Button, Eyebrow, PageHeader, CTASection, VolunteerForm, PressCard,
+                       KenyaMap, CommandPalette, FlagRule, DraftNote
   sections/home/       Home page sections
   pages/               Home, About, Issues, Pillars, Counties, County, Press, Join, NotFound
 ```
 
-## Motion
+## Pages
 
-- **Intro** (first visit per session): sun rises over the hills, slogan cycles, counter to 100, then green and red
-  panels lift to reveal the hero. Entrance animations wait for it via `useIntroDone()`.
-- **Variable type:** Bricolage Grotesque's weight and width axes animate — headings swell from thin/condensed as
-  they rise in; hero letters flex on hover.
-- **Home:** hero with pointer-driven depth layers, a trailing glow and a Mount Kenya / acacia skyline in parallax;
-  two-row ticker that skews with scroll speed; pinned Reset → Restore → Rebuild story where the sun rises with scroll;
-  framed photo that expands to full-bleed; pinned "temple" where the five pillars rise from the Constitution and the
-  Harambee roof lowers onto them (tap a pillar to inspect it); shared-layout video player; scroll-lit quote;
-  interactive map of the 47 counties whose "Volunteer here" button pre-fills the form's county.
-- **Issues page (`/issues`):** ten pinned cards. Each opens on the problem, with the campaign's own figure and quote;
-  scrolling grows a green circle out of the "Fix it" button until the fix and its three commitments cover the card.
-  The home page previews it as a list where each problem is struck through and rolls over to its fix.
-- **Counties (`/counties`):** search and region filters, with the map dimming counties that don't match.
-- **County pages (`/counties/:slug`):** the map zooms in on the county; what powers it; its challenges set against
-  the plan, each point tagged with its pillar; a small temple lighting the pillars it draws on; the national issues
-  it tackles; neighbouring counties and previous/next by county code.
-- **Search:** ⌘K / Ctrl K, `/` or the navbar button opens a palette over pages, counties, issues, pillars and statements.
-- **Pillars page:** a small temple in the sidebar whose columns fill as you read each pillar; each pillar links to
-  the issues it fixes and shows how many county plans use it.
-- **About:** pinned horizontal timeline driven by vertical scroll.
-- **Everywhere:** layered page transitions that show the destination name; footer revealed from beneath the page;
-  cursor follower with contextual labels (`data-cursor="Play"`); rolling button labels; pointer spotlight on cards.
-- Everything honours `prefers-reduced-motion`: no intro, no cursor follower, no Lenis, ticker and transforms paused.
+- **Home:** split hero (slogan, join and donate, days to election day, full-height portrait) and three ways in
+  (plan, county, volunteer); his record in three numbers; what Reset, Restore and Rebuild commit to; the ten issues as a problem / fix table; the
+  five pillars; a county picker with map; latest statements; videos; the volunteer form.
+- **Issues (`/issues`):** each issue shows the problem (with the campaign's figure and quote) beside the plan
+  (three commitments, the pillar it belongs to, source statements). Linkable as `/issues#debt`.
+- **Pillars (`/pillars`):** each pillar, what it covers, the issues it fixes and how many county plans use it.
+- **Counties (`/counties`, `/counties/:slug`):** search and region filters; each county page sets what needs fixing
+  against the plan for that county, with neighbours and previous/next.
+- **Search:** ⌘K / Ctrl K, `/` or the navbar button searches pages, counties, issues, pillars and statements.
+
+## Design rules
+
+- No animation library. The only movement is colour change on hover and native smooth scrolling to anchors
+  (off under `prefers-reduced-motion`).
+- One typeface (Bricolage Grotesque), white and light-grey surfaces, dark green for structure, red for Donate, "the problem"
+  and the flag-coloured Reset / Restore / Rebuild band.
+- Headings are one colour. Corners are 6–8px. Lists use hairline rules, not cards, unless the item is a link target.
+- The v2 showpieces (pinned pillars temple, pinned issue cards, intro loader) are in git history at `6cc2227`.
 
 ## Before going live
 
@@ -61,13 +56,10 @@ src/
 - **Volunteer form** isn't connected to anything yet. Wire up `onSubmit` in `src/components/VolunteerForm.tsx`.
   The current site also asks for constituency, ward and polling station and uses reCAPTCHA.
 - **Press statements** link to the full text on the current site. Add `/press/:slug` pages to move that content over.
-- **New copy to review:** the pillar summaries, the timeline years, the Reset/Restore/Rebuild step copy, the
-  Kiswahili values row, the "Get involved" points and the CTA lines are new wording based on the current site and
-  press statements. So are the Kiswahili labels in the pillars temple and counties map (Harambee, Jamhuri ya Kenya,
-  Katiba ya Kenya, Kutoka pwani hadi ziwani, Kaunti, Bahari Hindi). Have the campaign confirm them.
-- **Counties map** (`src/data/kenya.ts`) is illustrative: the border and county positions are approximate, and the
-  lines between counties are decorative, not real boundaries. The 290 constituencies and 1,450 wards figures should
-  be checked against the IEBC's current numbers.
+- **New copy to review:** the pillar summaries, the timeline years, the hero line and the three Reset/Restore/Rebuild
+  lines on the home page, the "Get involved" points and the CTA lines are new wording based on the current
+  site and press statements. Have the campaign confirm them.
+- **Counties map** (`src/data/kenya.ts`) is illustrative: the border and county positions are approximate.
 - **Full-bleed photo:** the podium shot is 2048px wide. That's fine for most screens, but use a larger original
   if one exists for very wide displays.
 - **Draft copy:** while running `npm run dev`, dashed "Draft (dev only)" notes mark copy the campaign must sign off.
